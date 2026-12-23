@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Каталог: управление</title>
+<style>:root{color-scheme:light;--wall:#c9dcae;--wall2:#e4ebd0;--paper:#fafaf0;--ink:#22351f;--soft:#55664b;--main:#3a6b35;--main2:#264d28;--white:#fff;--leaf:#4a7a3d;--sun:#e8edba;--head:Alegreya,Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Golos Text","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.8vw,84px);line-height:.98}h2{font-size:clamp(34px,4.2vw,56px)}h3{font-size:23px;line-height:1.2}
+p{margin:0;text-wrap:pretty}img,svg{display:block;max-width:100%}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+.vh,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:fixed;z-index:20;top:8px;left:8px;background:#fff;padding:12px}
+.wrap{max-width:1240px;margin:auto}.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border:0;border-radius:12px;background:var(--main);color:#fff;font-weight:600;text-decoration:none;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--main2)}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.55;cursor:default}.big{min-height:54px;padding-inline:28px}
+.link{font-weight:600;text-underline-offset:5px;padding:10px 0}.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);background:var(--wall)}
+.logo{font:700 20px/1.1 var(--head);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:22px}.top nav a{text-decoration:none;padding:10px 0;font-weight:500;background:linear-gradient(var(--ink),var(--ink)) 0 80%/0 2px no-repeat;transition:background-size .3s var(--ease)}.top nav a:hover{background-size:100% 2px}
+#cartCount{min-width:24px;padding:0 6px;border-radius:12px;background:#fff;color:var(--main2);text-align:center;line-height:24px;font-size:14px}
+.bump{animation:bump .45s var(--ease)}@keyframes bump{40%{transform:scale(1.5)}}
+
+.hero{position:relative;background:var(--wall);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3vw;padding:0 max(5vw,16px);overflow:hidden;min-height:min(720px,calc(100vh - 64px))}
+.hero-text{align-self:center;display:grid;gap:22px;padding:40px 0 96px;position:relative;z-index:2;animation:in .8s var(--ease) both}.hero-text p{font-size:19px;max-width:34em}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.grow .leaves{transform-origin:100px 182px;animation:grow 1.3s var(--ease) both;animation-delay:var(--g)}@keyframes grow{from{transform:scale(.1,0)}}
+.lean{transform-origin:100px 182px;transform:rotate(var(--lean,0deg));transition:transform .9s var(--ease)}
+.sway{animation:sway 5s ease-in-out infinite alternate;animation-delay:var(--d);animation-play-state:paused}
+.scene .sway,.item:hover .sway,.care-pic .sway,.modal .sway{animation-play-state:running}
+@keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(2.6deg)}}
+
+.catalog .wrap{display:grid;gap:22px}
+.demo{background:var(--sun);padding:12px 16px;border-radius:12px;justify-self:start}
+.tools{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end}.pick{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+.search{flex:1 1 220px}input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #9fb0a5;border-radius:12px;background:#fff;color:var(--ink);font-size:16px}
+input:hover,select:hover,textarea:hover{border-color:var(--ink)}input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--main)}
+.check{display:flex;gap:10px;align-items:center;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--wall2);transition:background .2s}.chips button:hover{background:var(--wall)}.chips [aria-pressed=true]{background:var(--ink)!important;color:#fff}
+.status{color:var(--soft)}.status:empty{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:36px 22px}
+.item{display:flex;flex-direction:column;gap:12px}
+.pic{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--c,var(--wall2))}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}.pic svg{position:absolute;inset:auto 8% 0;width:84%;height:94%;transition:transform .7s var(--ease);transform-origin:50% 100%}
+.item:hover .pic img,.item:hover .pic svg{transform:scale(1.05)}
+.item h3 button{all:unset;cursor:pointer}.item h3 button:focus-visible{outline:3px solid var(--main)}.item small{font-size:15px;color:var(--soft)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.price{font:600 21px "Golos Text","Segoe UI",sans-serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.fly{position:fixed;z-index:30;width:26px;height:40px;pointer-events:none}
+
+.steps{background:var(--main);color:#fff}.steps ol{list-style:none;counter-reset:s;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.steps li{counter-increment:s;display:grid;align-content:start;gap:10px;border-top:3px solid var(--wall);padding-top:20px}.steps li::before{content:counter(s);font:700 56px/1 var(--head);color:var(--wall)}.steps h3{font-size:24px}
+.care{background:var(--leaf);color:#fff}.care-in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6vw;align-items:center}.care-pic{background:var(--wall);border-radius:24px;padding:32px 24px 0}.care-pic svg{width:100%}
+.care dl{margin:32px 0 0;display:grid;gap:20px}.care dl div{display:grid;grid-template-columns:130px 1fr;gap:20px}.care dt{font:600 18px/1.4 var(--head);color:var(--sun)}.care dd{margin:0;max-width:56ch}
+.contact{background:var(--wall)}.contact-in{display:grid;grid-template-columns:1fr 1fr;gap:6vw}.contact-in>div{display:grid;gap:20px;align-content:start}.ways{list-style:none;padding:0;margin:0;font:600 20px var(--head);display:grid;gap:12px}
+.form{display:grid;gap:14px}.form label:not(.check){display:grid;gap:5px;font-weight:500}.form textarea{min-height:96px;resize:vertical}.contact .form{background:#fff;border-radius:24px;padding:clamp(20px,3vw,36px)}
+.check{font-size:15px}.err{color:#a81d1d;font-weight:500}.err:empty{display:none}[aria-invalid=true]{border-color:#c22!important}.trap{position:absolute;left:-9999px}
+.done{display:grid;gap:12px;justify-items:center;text-align:center;padding:20px 0}.done svg{width:150px}.done .leaves{transform-origin:100px 182px;animation:grow 1.2s var(--ease) both}
+.foot{padding:28px max(5vw,16px);background:var(--ink);color:#fff}.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px}.foot a{margin-left:auto}
+
+dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{background:#0f2a1aa6;animation:fade .3s}@keyframes fade{from{opacity:0}}
+.x{width:44px;height:44px;border:0;border-radius:12px;background:var(--wall2);font-size:26px;line-height:1;flex:none}
+.modal{width:min(940px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:24px;overflow:auto}.modal[open]{animation:in .45s var(--ease)}
+.modal-in{display:grid;grid-template-columns:1fr 1fr}.modal .pic{border-radius:0;height:100%;min-height:420px}.info{padding:28px;display:grid;gap:16px;align-content:start}.info header{display:flex;gap:12px;justify-content:space-between}.info h2{font-size:30px}.info p{white-space:pre-line}
+.facts{margin:0;display:grid;gap:8px}.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px}.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:500}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs button{padding:0;border:0;border-radius:10px;overflow:hidden;width:60px;height:60px}.thumbs img{width:100%;height:100%;object-fit:cover}
+.drawer{margin:0 0 0 auto;width:min(460px,100vw);max-width:none;height:100dvh;max-height:none;padding:20px;overflow:auto}.drawer[open]{animation:slide .45s var(--ease)}@keyframes slide{from{transform:translateX(100%)}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.drawer h2{font-size:28px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #d5ddd7}.line .pic{border-radius:10px;aspect-ratio:1}.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;border:0;border-radius:10px;background:var(--wall2);font-size:20px}.qty span{min-width:20px;text-align:center}
+.total{display:flex;justify-content:space-between;font:600 21px "Golos Text","Segoe UI",sans-serif;padding:18px 0}
+.page{max-width:760px;margin:auto;padding:40px 16px 80px;display:grid;gap:18px}.page h1{font-size:36px}.page h2{font-size:22px;margin-top:12px}
+
+@media(max-width:860px){.top nav{display:none}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero-text{padding:32px 0 8px}.scene{margin-inline:-6px}.contact-in,.care-in,.modal-in{grid-template-columns:minmax(0,1fr)}.modal .pic{min-height:0;height:auto;aspect-ratio:1}.care-pic{max-width:340px}}
+@media(max-width:640px){.steps ol{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.item h3{font-size:16px}.buy{flex-direction:column;align-items:stretch}.price{font-size:18px}.care dl div{grid-template-columns:minmax(0,1fr);gap:2px}.pick{flex:1 1 140px}.foot a{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .grow-in .pic{clip-path:none}}
+.js .grow-in .pic{clip-path:inset(100% 0 0 0)}.js .grow-in.on .pic{clip-path:inset(-60px);transition:clip-path .9s var(--ease) var(--r,0s),transform .5s var(--ease),box-shadow .5s}
+.vars{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.vars legend{padding:0 0 8px;color:var(--soft)}.vars label{position:relative}.vars input[type=radio]{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0}.vars span{display:grid;padding:8px 14px;min-height:44px;border:2px solid #a9c3a4;border-radius:12px;cursor:pointer}.vars input:checked+span{border-color:var(--main);background:var(--wall2)}.vars input:focus-visible+span{outline:3px solid var(--main);outline-offset:2px}
+@media(max-width:760px){.services li{grid-template-columns:minmax(0,1fr) auto}.services li p{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.js .grow-in .pic{clip-path:none}}
+.modal .pic img{object-fit:contain;background:#0d120f}@media(min-width:861px){.modal .pic img{position:absolute;inset:0}}
+
+/* ===== Настоящие фото, мягкий свет, спокойные природные цвета ===== */
+:root{--wall:#cdd9ba;--wall2:#e3e9d6;--paper:#f6f6ee;--ink:#1f2d1d;--soft:#53614c;--main:#37602f;--main2:#26471f;--night:#141d15;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+body{background:var(--grain) var(--paper)}
+.top{background:#f3f5eaf2;padding-block:7px}
+.logo{display:flex;align-items:center;gap:12px;font-size:27px}.logo img,.foot img{border-radius:50%;flex:none}
+.pic{border-radius:14px}.item h3{font-size:24px}.price{font-size:21px}.info h2{font-size:36px}
+.item .pic{box-shadow:0 22px 34px -24px #1a2616b3}
+
+/* Заставка: размытая комната на фоне, резкое фото справа, шевелящиеся тени листвы */
+.hero{isolation:isolate;background:#dfe6cf;min-height:min(780px,calc(100vh - 74px))}
+.haze{position:absolute;z-index:-3;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(28px) saturate(1.1)}
+.hero::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#f3f5e8f2 0,#f3f5e8d9 38%,#f3f5e800 68%)}
+.hero-text{padding:48px 0 64px}.hero-text p{font-size:20px}
+.photo{position:absolute;z-index:-1;inset:0 0 0 auto;width:min(54%,900px);-webkit-mask:linear-gradient(90deg,transparent 0,#000 26%);mask:linear-gradient(90deg,transparent 0,#000 26%)}
+.photo img,.photo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.shade{position:absolute;inset:-8%;z-index:-1;opacity:.17;mix-blend-mode:multiply;pointer-events:none;filter:blur(9px);animation:shade 13s ease-in-out infinite alternate;-webkit-mask:linear-gradient(90deg,#000 30%,transparent 62%);mask:linear-gradient(90deg,#000 30%,transparent 62%)}.shade svg{width:100%;height:100%}.shade .sway{animation:none}
+@keyframes shade{from{transform:translate(-10px,-8px) rotate(-.8deg)}to{transform:translate(22px,12px) rotate(1.1deg)}}
+
+/* О коллекции */
+.story{background:var(--grain) #e6ebd9}.story-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:6vw;align-items:center}.story-text{display:grid;gap:20px;font-size:19px}.story-text .btn{justify-self:start}
+.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.collage .pic{aspect-ratio:auto;box-shadow:0 30px 50px -28px #1a2616cc}.collage .pic:nth-child(1){grid-area:1/3/2/13;aspect-ratio:1/1}.collage .pic:nth-child(2){grid-area:2/1/3/10;aspect-ratio:2/1;margin-top:-22%;z-index:1;outline:8px solid #e6ebd9}
+blockquote{margin:8px 0 0;font:600 30px/1.15 Caveat,"Segoe Print",cursive;color:var(--main)}blockquote p::before{content:"«"}blockquote p::after{content:"»"}blockquote footer{font:15px/1.4 "Golos Text",sans-serif;color:var(--soft);margin-top:8px}
+
+/* Тёмные разделы: чёрный фон съёмки растворяется в фоне страницы */
+.steps,.care,.turn{position:relative;overflow:hidden;isolation:isolate;background:var(--night);color:#f2f4e8}
+.steps .photo{clip-path:inset(0 0 0 4px);width:min(46%,620px);mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 28%,#000 86%,transparent 98%),linear-gradient(transparent,#000 16%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 2%,#000 28%,#000 86%,transparent 98%) intersect,linear-gradient(transparent,#000 16%,#000 90%,transparent)}.steps .photo img,.steps .photo canvas{object-position:50% 30%}
+.steps ol{grid-template-columns:minmax(0,1fr);gap:34px;max-width:600px;margin-top:40px}.steps li{grid-template-columns:64px minmax(0,1fr);gap:4px 12px;border:0;padding:0}.steps li::before{grid-row:1/3;color:#a9c98a;font-size:54px}.steps li>*{grid-column:2}.steps h3{font-size:28px}
+.care-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.care-pic{padding:0;border-radius:0;background:none;mix-blend-mode:lighten;margin-block:-60px}.care-pic img{width:100%;-webkit-mask:radial-gradient(48% 50% at 50% 50%,#000 60%,transparent);mask:radial-gradient(48% 50% at 50% 50%,#000 60%,transparent)}
+.care dt{font-size:23px;line-height:1.25;color:#c3dba6}
+
+.services ul{list-style:none;margin:36px 0 0;padding:0}.services li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,2fr) auto;gap:8px 28px;align-items:center;padding:22px 0;border-top:1px solid #37602f55}.services li:first-child{border:0}.services h3{font-size:27px}.services strong{font:600 21px "Golos Text","Segoe UI",sans-serif}
+.contact{position:relative;overflow:hidden;isolation:isolate;background:#dfe6cf}.contact::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#f3f5e8eb,#f3f5e88c)}.contact .form{border-radius:18px;box-shadow:0 30px 60px -36px #1a2616b3}
+.foot{background:var(--night)}.foot .wrap{align-items:center}
+.done img{border-radius:50%}
+
+@media(min-width:861px){.modal .pic img{position:absolute;inset:0}}
+.modal .pic{border-radius:0}.modal .pic img{object-fit:contain;background:#0d120f}
+@media(max-width:860px){
+.hero::before{background:linear-gradient(#f3f5e8f2 0,#f3f5e8d0 40%,#f3f5e800 70%)}.hero-text{padding:44px 0 0}.hero-text h1{max-width:8.5em}
+.hero .photo{position:relative;width:auto;margin:-24px calc(-1*max(5vw,16px)) 0;aspect-ratio:1/1.12;-webkit-mask:linear-gradient(transparent 0,#000 24%);mask:linear-gradient(transparent 0,#000 24%)}
+.story-in,.care-in{grid-template-columns:minmax(0,1fr);gap:40px}.care-pic{margin:-40px auto 0}
+.steps{padding-bottom:0}.steps .photo{position:relative;width:auto;max-width:480px;aspect-ratio:1/1.2;margin:8px auto 0}}
+@media(max-width:760px){.services li{grid-template-columns:minmax(0,1fr) auto}.services li p{grid-column:1/-1}}
+@media(max-width:640px){.logo img{width:50px;height:50px}.logo{font-size:23px}.item h3{font-size:20px}.price{font-size:18px}.collage .pic:nth-child(2){outline-width:5px}}
+
+/* Объёмные карточки */
+.item .pic{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.item .pic::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(60% 50% at calc(50% - var(--mx,0px)*8) calc(50% - var(--my,0px)*8),#fff8dc40,transparent)}
+.js .grow-in.on .pic.tilt{transition:transform .12s linear,box-shadow .5s;box-shadow:0 44px 50px -26px #1a2616cc}.pic.tilt::after{opacity:1}
+.item .pic.tilt img{transform:scale(1.12) translate(var(--mx),var(--my));transition:transform .12s linear}
+.item .pic>*{pointer-events:none}
+
+/* Растение вблизи */
+.turn{position:relative;min-height:min(860px,calc(100vh - 74px));display:grid;align-items:center}.turn .wrap{width:100%}
+.turn-text{display:grid;gap:22px;justify-items:start;font-size:19px;max-width:min(46%,540px)}.note{font-size:15px;color:#bcc7b0}.note a{color:inherit}
+.stage{position:absolute;inset:0 0 0 auto;width:min(50%,760px);-webkit-mask:linear-gradient(90deg,transparent 0,#000 16%);mask:linear-gradient(90deg,transparent 0,#000 16%)}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.stage canvas{cursor:grab;touch-action:pan-y;opacity:0}.stage canvas:active{cursor:grabbing}.stage canvas:focus-visible{outline-offset:-6px}.stage.ready canvas{opacity:1}
+.hint{white-space:nowrap;position:absolute;z-index:1;bottom:22px;left:50%;translate:-50% 0;padding:8px 18px;border-radius:12px;background:#0b120cb3;color:#f2f4e8;font-size:16px;pointer-events:none;transition:opacity .4s}.hint::before{content:"↔";margin-right:10px}.used .hint,.fail .hint,.stage:not(.ready) .hint{opacity:0}
+.zoom{position:absolute;z-index:1;right:16px;bottom:16px;display:grid;gap:8px}.zoom button{width:48px;height:48px;border:0;border-radius:12px;background:#0b120cb3;color:#fff;font-size:26px;line-height:1}.zoom button:hover{background:#0b120c}
+@media(max-width:860px){.turn{padding-bottom:0}.turn-text{max-width:none}.stage{position:relative;order:2;width:auto;margin:20px calc(-1*max(5vw,16px)) 0;aspect-ratio:1/1.12;-webkit-mask:linear-gradient(transparent 0,#000 14%);mask:linear-gradient(transparent 0,#000 14%)}}</style>
+<style>.page{max-width:900px}.adm{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #d5ddd7}.adm .pic{aspect-ratio:1;border-radius:10px}.off .pic,.off>div:nth-child(2){opacity:.55}.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.acts p{margin:0;font-weight:500;flex-basis:100%;text-align:right}.ask{max-width:270px}.btn.del{background:#fff;color:#a81d1d;box-shadow:inset 0 0 0 1px #d9a5a5}.btn.del:hover{background:#a81d1d;color:#fff}@media(max-width:640px){.adm{grid-template-columns:72px 1fr}.acts{grid-column:1/-1;justify-content:flex-start;max-width:none}.acts p{text-align:left}}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal form{padding:24px}.ph{position:relative}.ph .x{position:absolute;right:-6px;top:-6px;width:32px;height:32px;font-size:18px}.ph img{width:84px;height:84px;object-fit:cover;border-radius:10px}@media(max-width:560px){.two{grid-template-columns:1fr}}</style></head>
+<body><main class="page">
+<div class="drawer-head"><h1>Мои растения</h1><button class="btn" id="new" type="button" hidden>Добавить</button></div>
+<form id="login" class="form"><label for="key">Пароль админки<input id="key" type="password" autocomplete="current-password" required></label><p>Пароль показывает меню «Felix Plants» в вашей Google Таблице.</p><button class="btn big">Войти</button></form>
+<p class="err" id="err" role="alert"></p><p class="status" id="msg" role="status"></p><div id="list"></div></main>
+<dialog class="modal" id="edit" aria-label="Растение"><form id="f" class="form"></form></dialog>
+<script>// Название, телефон, город и ссылки меняются в Google Таблице, на листе «Настройки».
+// apiUrl нужен, только если сайт стоит на отдельном хостинге: вставьте адрес веб-приложения (…/exec).
+window.SHOP = { apiUrl: "__API_URL__", hosted: true, name: "Felix Plants", slogan: "Продаю то, что люблю сам", city: "Барнаул", address: "проспект Ленина, 45", phone: "", telegram: "FelixBeato", channel: "felixplants",
+  avito: "https://www.avito.ru/user/fe97490f22421a51a1a1f8d8c34be269/profile", rating: "5,0 на Авито по 25 отзывам", delivery: "СДЭК, Почта России, 5post", owner: "", email: "" };
+</script><script>// Рисованные растения: заставка на главной и замена, пока у товара нет фото.
+(() => {
+  // Мягкие переливы цвета: общий набор градиентов на страницу
+  const defs = document.createElementNS("http://www.w3.org/2000/svg", "svg"), known = new Set();
+  defs.setAttribute("aria-hidden", "true"); defs.style.cssText = "position:absolute;width:0;height:0"; document.body.append(defs);
+  const mix = (h, to, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + to * k).toString(16).padStart(2, "0")).join("");
+  const G = h => {
+    const id = "g" + h.slice(1);
+    if (!known.has(id)) { known.add(id); defs.insertAdjacentHTML("beforeend", `<linearGradient id="${id}" x1=".1" y1="1" x2=".8" y2="0"><stop stop-color="${mix(h, 0, .28)}"/><stop offset=".5" stop-color="${h}"/><stop offset="1" stop-color="${mix(h, 255, .24)}"/></linearGradient>`); }
+    return `url(#${id})`;
+  };
+  const wob = n => Math.sin(n * 12.9898) * .5 + Math.sin(n * 4.1) * .5; // ровная «случайность» от -1 до 1
+  const f = n => n.toFixed(1);
+  const g = (x, y, a, s, body, d = 0) =>
+    `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${s.toFixed(2)})"><g class="sway" style="--d:${d.toFixed(1)}s">${body}</g></g>`;
+  // Лист: две половины вокруг изогнутой жилки, боковые жилки и блик. Растёт вверх из точки 0,0.
+  const leaf = (w, l, a = "#4c9a4f", b = "#2c7040", v = "#b9dfa0") => {
+    const half = s => `M0 0C${f(s * w * .95)} ${f(-l * .08)} ${f(s * w * 1.1)} ${f(-l * .6)} ${f(s * w * .14)} ${f(-l * .94)}Q${f(s * w * .05)} ${f(-l * .99)} 0 ${f(-l)}Q${f(w * .1)} ${f(-l * .5)} 0 0Z`;
+    const side = [.2, .36, .52, .68].map(k => [1, -1].map(s => `M${f(w * .05)} ${f(-l * k)}Q${f(s * w * .36)} ${f(-l * (k + .05))} ${f(s * w * .66 * (1 - k * .45))} ${f(-l * (k + .17))}`).join("")).join("");
+    return `<path fill="${G(a)}" d="${half(1)}"/><path fill="${G(b)}" d="${half(-1)}"/>` + (v === "none" ? "" :
+      `<path d="${side}" stroke="${v}" stroke-width=".8" stroke-opacity=".38" fill="none"/><path d="M0 0Q${f(w * .1)} ${f(-l * .5)} 0 ${f(-l * .96)}" stroke="${v}" stroke-width="1.5" stroke-opacity=".8" fill="none" stroke-linecap="round"/>
+      <path fill="#fff" fill-opacity=".17" d="M${f(w * .24)} ${f(-l * .2)}C${f(w * .7)} ${f(-l * .26)} ${f(w * .72)} ${f(-l * .6)} ${f(w * .24)} ${f(-l * .84)}C${f(w * .46)} ${f(-l * .56)} ${f(w * .42)} ${f(-l * .36)} ${f(w * .24)} ${f(-l * .2)}Z"/>`);
+  };
+  const pots = { forest: ["#3f7d57", "#1c4a30", "#a7d0b1"], clay: ["#c67a54", "#7e4128", "#f0bf9f"], white: ["#f3efe4", "#b4b39f", "#ffffff"], lime: ["#a9c65a", "#66822b", "#e6f3b4"] };
+  // Горшок с объёмом, внутри видна земля
+  const pot = c => {
+    const [m, d, l] = pots[c] || pots.forest;
+    return `<path fill="${G(m)}" d="M56 186Q58 228 69 250Q100 263 131 250Q142 228 144 186Z"/><path fill="${d}" fill-opacity=".42" d="M116 188H144Q142 228 131 250Q121 255 108 257Q124 224 116 188Z"/><path d="M68 204Q71 228 79 244" stroke="${l}" stroke-width="6" stroke-opacity=".6" stroke-linecap="round" fill="none"/>
+    <path fill="${d}" fill-opacity=".3" d="M55 192Q100 212 145 192V200Q100 220 56 200Z"/><path fill="${G(m)}" d="M50 180V190A50 11 0 0 0 150 190V180Z"/><path fill="${d}" fill-opacity=".32" d="M120 188Q142 185 150 180V190Q144 196 122 200Z"/><ellipse cx="100" cy="180" rx="50" ry="10" fill="${mix(m, 255, .3)}"/><ellipse cx="100" cy="181" rx="43" ry="7" fill="#46321f"/>
+    <g fill="#8d6b49"><circle cx="72" cy="181" r="2"/><circle cx="86" cy="185" r="2.4"/><circle cx="118" cy="184" r="2"/><circle cx="129" cy="180" r="2.2"/></g><g fill="#d8c6a3"><circle cx="80" cy="179" r="1.6"/><circle cx="110" cy="186" r="1.7"/><circle cx="124" cy="183" r="1.4"/></g>`;
+  };
+  const stem = (d, w = 4, c = "#5a8f4c") => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const mHalf = "M0 0C14 14 44 10 52-12L20-20L58-25C63-37 61-44 57-52L19-40L53-62C49-74 43-81 35-88L14-60L27-94C18-102 8-107 0-113Z";
+  const mon = `<path fill="${G("#4b9a55")}" stroke="#4b9a55" stroke-width="4" stroke-linejoin="round" d="${mHalf}"/><path transform="scale(-1 1)" fill="${G("#2b7044")}" stroke="#2b7044" stroke-width="4" stroke-linejoin="round" d="${mHalf}"/><path d="M0 0V-104M0-14L38-10M0-14L-38-10M0-34L42-40M0-34L-42-40M0-54L36-72M0-54L-36-72" stroke="#c4e6ae" stroke-width="1.5" stroke-opacity=".8" fill="none"/>`;
+  // Ветка замиокулькаса изгибается под своим весом, листочки сидят парами и чуть вразнобой
+  const zam = (list, w, l, steps = [.24, .36, .48, .6, .72, .84]) => list.map(([a, h, pal], i) => {
+    const bend = a * .62 + wob(i + 3) * 9, X = t => bend * t * t, Y = t => -h * t, tilt = t => Math.atan2(2 * bend * t, h) * 57.3;
+    const pairs = steps.map((t, k) => {
+      const s = .74 + .34 * Math.sin(Math.PI * t), q = i * 7 + k;
+      return `<g transform="translate(${f(X(t))} ${f(Y(t))}) rotate(${f(tilt(t))})"><g transform="rotate(${f(-56 + t * 14 + wob(q) * 8)}) scale(${s.toFixed(2)})">${leaf(w, l, pal[1], pal[0], pal[2])}</g><g transform="rotate(${f(56 - t * 14 + wob(q + 50) * 8)}) scale(${s.toFixed(2)})">${leaf(w, l, pal[0], pal[1], pal[2])}</g></g>`;
+    }).join("");
+    return g(100 + a * .22, 182, a * .62, 1, stem(`M0 0Q0 ${f(-h * .5)} ${f(bend)} ${-h}`, 5.5, pal[3]) + pairs + `<g transform="translate(${f(bend)} ${-h + 3}) rotate(${f(tilt(1))})">${leaf(w * .85, l * .9, pal[0], pal[1], pal[2])}</g>`, -i * .8);
+  }).join("");
+  const dark = ["#4a625a", "#25382f", "#a9c2b4", "#2f4238"], red = ["#d4475a", "#8e2138", "#ffc6c4", "#7d2a3a"], gold = ["#e9bf62", "#c4853f", "#fff0c4", "#a37a3c"], lime = ["#b4d253", "#73a53b", "#f0f8bd", "#6f913e"];
+  const draw = {
+    raven: () => zam([[-52, 104, dark], [54, 100, dark], [-32, 134, dark], [34, 128, dark], [-9, 160, dark], [13, 150, dark]], 15, 38),
+    akebono: () => zam([[-62, 90, dark], [62, 92, dark], [-38, 114, dark], [40, 112, dark], [-15, 142, red], [17, 148, red], [2, 104, gold]], 17, 42, [.3, .46, .62, .78]),
+    zenzi: () => zam([[-46, 88, lime], [46, 92, lime], [-15, 122, lime], [18, 114, lime]], 22, 42, [.3, .45, .6, .76]),
+    yellowvar: () => [[-34, 1], [32, -1]].map(([a, s], i) => g(100, 180, a, 1, stem("M0 0V-34", 6, "#86a74b") + `<g transform="translate(0 -28) scale(${s} 1)">${leaf(50, 128, "#69ad4c", "#458c42", "#e6f3b4")}<g transform="scale(.8 1)" fill="#f4e58c" fill-opacity=".9"><path d="M4-20C26-34 38-62 30-92Q22-62 4-48Z"/><path d="M-2-62C-20-72-26-88-16-104Q-14-86-2-78Z"/><path d="M10-98Q22-104 18-112Q12-108 8-104Z"/></g></g>`, -i)).join("") + `<ellipse cx="100" cy="174" rx="13" ry="15" fill="${G("#c3c987")}"/><path d="M92 168Q100 160 107 168" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>`,
+    monstera: () => stem("M98 180Q92 130 58 112M100 180Q102 110 104 84M102 180Q116 140 150 124M100 180Q84 160 62 160") + g(104, 88, 4, .74, mon) + g(58, 114, -48, .6, mon, -1.4) + g(150, 126, 52, .6, mon, -2.6) + g(64, 160, -78, .36, mon, -.6),
+    ficus: () => stem("M100 180Q96 110 102 40", 6, "#8a6a4f") + [[100, 160, -62], [100, 150, 58], [98, 128, -54], [98, 116, 52], [98, 96, -44], [99, 82, 42], [101, 60, -26], [102, 48, 20]].map(([x, y, a], i) => g(x, y, a, 1 - i * .035, leaf(30, 74, "#3f7d57", "#235240", "#e0a596"), -i * .5)).join("") + g(102, 42, 0, .6, leaf(11, 52, "#d9796a", "#b34a45", "#ffc3b5")),
+    sansevieria: () => [[78, -17, 118], [122, 16, 124], [88, -7, 156], [113, 7, 148], [100, 0, 172], [70, -28, 84], [131, 28, 80]].map(([x, a, l], i) => g(x, 182, a, 1, leaf(18, l, "#e3cc6d", "#c9ab48", "none") + leaf(13, l - 9, "#4f9465", "#2f6b4a", "none") + [.25, .4, .55, .7].map(k => `<path d="M-6 ${f(-l * k)}Q0 ${f(-l * k - 6)} 6 ${f(-l * k)}" stroke="#a7d0a4" stroke-width="2.2" stroke-opacity=".8" fill="none"/>`).join(""), -i * .7)).join(""),
+    calathea: () => [[-66, 74], [64, 78], [-40, 104], [38, 108], [-14, 122], [14, 100], [-84, 52], [84, 52]].map(([a, l], i) => g(100, 180, a, 1, stem(`M0 0V${f(-l * .45)}`, 3, "#8c4a6b") + `<g transform="translate(0 ${f(-l * .38)})">` + leaf(34, l * .72, "#5aad67", "#35844f", "#eef6c4") + "</g>", -i * .6)).join(""),
+    zamioculcas: () => zam([[-52, 98, ["#57a35a", "#2f7444", "#c4e6ae", "#5a8f4c"]], [54, 96, ["#57a35a", "#2f7444", "#c4e6ae", "#5a8f4c"]], [-30, 130, ["#4c9a4f", "#2c7040", "#c4e6ae", "#5a8f4c"]], [33, 126, ["#4c9a4f", "#2c7040", "#c4e6ae", "#5a8f4c"]], [-8, 156, ["#66b062", "#3a854c", "#d4efbd", "#5a8f4c"]], [13, 146, ["#66b062", "#3a854c", "#d4efbd", "#5a8f4c"]]], 13, 36),
+    spathiphyllum: () => [[-70, 82], [70, 84], [-48, 104], [48, 106], [-24, 114], [24, 112], [0, 100]].map(([a, l], i) => g(100, 180, a, 1, leaf(22, l), -i * .5)).join("") + [[-15, 146], [11, 160], [34, 132]].map(([a, l], i) => g(100, 180, a, 1, stem(`M0 0V${-l + 26}`, 3) + `<g transform="translate(0 ${-l + 30}) rotate(12)">${leaf(22, 46, "#fffdf4", "#e5e3d2", "none")}<rect x="-3" y="-30" width="6" height="25" rx="3" fill="#ecc95e"/></g>`, -i)).join(""),
+    epipremnum: () => [[-58, 62], [58, 62], [-30, 82], [30, 84], [0, 92]].map(([a, l], i) => g(100, 180, a, 1, stem(`M0 0V${f(-l * .4)}`, 3) + `<g transform="translate(0 ${f(-l * .32)})">${leaf(30, l * .72, "#74b85c", "#478f47", "#f0f8bd")}</g>`, -i * .6)).join("") +
+      [[1, 60], [-1, 40]].map(([s, x], n) => `<g transform="translate(100 180) scale(${s} 1)">${stem(`M20 0Q${x} -16 ${x + 2} 24T${x - 2} 70`, 3)}${[[x - 2, -4, 60], [x + 2, 18, 140], [x + 3, 38, 80], [x, 56, 160], [x - 2, 72, 175]].map(([a, b, r], i) => g(a, b, r, .8, leaf(20, 34, "#7cbf60", "#4d974c", "#f0f8bd"), -i * .4 - n)).join("")}</g>`).join(""),
+    cactus: () => `<g class="sway" style="transform-origin:100px 182px"><ellipse cx="100" cy="134" rx="54" ry="54" fill="${G("#529c62")}"/>` + [-36, -18, 0, 18, 36].map(x => `<path d="M100 80Q${100 + x * 2.2} 132 ${100 + x} 184" stroke="#2c6a43" stroke-width="2.5" stroke-opacity=".7" fill="none"/>` + [104, 126, 148, 166].map(y => { const cx = 100 + x * 1.12; return `<path d="M${cx - 5} ${y - 4}L${cx} ${y}L${cx + 5} ${y - 4}M${cx} ${y}V${y - 7}" stroke="#fff3cf" stroke-width="1.6" fill="none"/>`; }).join("")).join("") + `</g>` + [-50, -25, 0, 25, 50].map((a, i) => g(100, 82, a, 1, leaf(11, 32, "#f58aa4", "#dc5f80", "none"), -i * .3)).join("") + `<circle cx="100" cy="80" r="7" fill="#f8cf52"/>`
+  };
+  const kinds = Object.keys(draw);
+  // Свисающая лиана: растёт сверху вниз
+  const vine = (len, n, x = 0, k = 1) => {
+    const X = t => Math.sin(t * 7 + x) * 13;
+    const pts = Array.from({ length: 25 }, (_, i) => `${i ? "L" : "M"}${f(X(i / 24))} ${f(len * i / 24)}`).join("");
+    return `<g transform="translate(${x} -6)"><g class="hang" style="--d:${f(-x / 40)}s">${stem(pts, 2.6, "#5f9450")}${Array.from({ length: n }, (_, i) => { const t = (i + .6) / n; return g(X(t), len * t, (i % 2 ? 118 : -118) + wob(i + x) * 24, (1.12 - t * .5) * k, leaf(23, 42, ["#74b85c", "#5ea653", "#8cc765"][i % 3], ["#478f47", "#367c42", "#5b9f4c"][i % 3], "#f0f8bd"), -i * .4); }).join("")}</g></g>`;
+  };
+  // Тень листвы на стене
+  const shade = () => `<svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#285c33">${[[90, 120, 130, 2.1], [330, 20, 165, 1.7], [40, 430, 60, 2.2], [420, 470, 25, 1.9], [620, 90, 200, 2], [820, 420, -70, 2.3]].map(([x, y, a, s], i) => g(x, y, a, s, `<path d="${mHalf}"/><path transform="scale(-1 1)" d="${mHalf}"/>`, -i)).join("")}</g></svg>`;
+  // Мох и грунт рисуются без горшка
+  const dots = (n, x, y, w, h, colors, r) => Array.from({ length: n }, (_, i) => { const a = (i * 61.8) % 100 / 100, b = (i * 75.49 + 17) % 100 / 100; return `<circle cx="${(x + a * w).toFixed(1)}" cy="${(y + b * h).toFixed(1)}" r="${r * (.7 + (i % 4) * .2)}" fill="${colors[i % colors.length]}"/>`; }).join("");
+  const goods = {
+    moss: `<path fill="#4f8a34" d="M22 186Q18 150 46 150Q52 122 82 130Q100 104 124 128Q152 118 158 148Q184 152 178 186Z"/>${dots(70, 32, 140, 134, 44, ["#8fc246", "#6fa93a", "#b9dc62", "#3d7429"], 5)}<path fill="#dfeee2" fill-opacity=".75" d="M14 178H186L174 250Q172 258 164 258H36Q28 258 26 250Z"/>${dots(50, 38, 194, 124, 52, ["#8fc246", "#6fa93a", "#4f8a34"], 5)}<rect x="8" y="172" width="184" height="14" rx="6" fill="#fff"/><path d="M34 196L41 244" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+    soil: `<path fill="#5b4636" d="M44 84Q100 72 156 84L166 246Q166 258 154 258H46Q34 258 34 246Z"/><path fill="#46352a" d="M120 78Q140 80 156 84L166 246Q166 258 154 258H122Q134 168 120 78Z"/>${dots(110, 46, 98, 106, 146, ["#8a6a4f", "#e8dcc4", "#c06a42", "#2f241d", "#a98e6c"], 4)}<path fill="#cfe3cf" d="M50 52Q72 60 84 78H116Q130 58 152 54L156 86Q100 74 44 86Z"/><path d="M78 78H122" stroke="#1f6a45" stroke-width="8" stroke-linecap="round"/><path d="M48 100L43 236" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path fill="#fff" d="M66 140H134V196H66Z"/><path fill="#2f8f57" d="M100 188C78 176 82 156 100 146C118 156 122 176 100 188Z"/><path fill="#1d6b43" d="M100 188C122 176 118 156 100 146Z"/>`
+  };
+  const plant = (kind, color = "forest") => goods[kind] ? `<g class="leaves">${goods[kind]}</g>` : `${pot(color)}<g class="leaves">${(draw[kind] || draw.zamioculcas)()}</g>`;
+  const svg = (kind, color) => `<svg viewBox="-14 -4 228 268" aria-hidden="true">${plant(kind, color)}</svg>`;
+  // Подбор рисунка по названию товара
+  const names = [[/мох/i, "moss"], [/грунт|субстрат/i, "soil"], [/рав[еэ]н|raven/i, "raven"], [/бл[эе]к акебоно|пинк/i, "akebono"], [/елоу|yellow|вариегат/i, "yellowvar"], [/зензи|акебоно/i, "zenzi"],
+    [/монстер/i, "monstera"], [/фикус/i, "ficus"], [/сансев|щучий/i, "sansevieria"], [/калате|марант|строманте/i, "calathea"],
+    [/замиокул|долларов/i, "zamioculcas"], [/спатиф|антур/i, "spathiphyllum"], [/эпипремн|сциндапс|потос|хойя|плющ|филодендр/i, "epipremnum"], [/кактус|суккул|хаворт|эхевер|алоэ|молоча/i, "cactus"]];
+  const guess = t => { const f = names.find(([r]) => r.test(t)); return f ? f[1] : kinds[[...String(t)].reduce((s, c) => s + c.charCodeAt(0), 0) % kinds.length]; };
+
+  window.PLANTS = {
+    plant, svg, guess, shade, colors: Object.keys(pots),
+    demo: [
+  { "id": "a8322826618", "avitoId": "8322826618", "photos": "https://c90.img.avito.st/image/1/1.Kx5vg7a4h_dZNAX6Ne9xKnwjhfHRIgXhWS-F9d8qj_3Z.6gI95NwyVlCxsK6eDEKD7iii8rqf5JyoTTo0tkWcauk", "name": "Замиокулькас Чёрный Равен", "category": "Растения", "price": 6000, "size": "Взрослое растение в горшке", "light": "Рассеянный свет", "water": "По мере просыхания грунта", "pets": "нет", "about": "Взрослый куст с почти чёрными листьями. Молодые побеги выходят зелёными и темнеют по мере созревания.", "variants": "", "avito": "https://www.avito.ru/barnaul/rasteniya/zamiokulkas_chernyy_raven_8322826618" },
+  { "id": "a8322637235", "avitoId": "8322637235", "photos": "https://50.img.avito.st/image/1/1.h1ojw7a4K7MVdKm-IfXiVTBjKbWdYqmlFW8psZNqI7mV.6sOtuf1VzK-X7UWGA7irSeSfEktqVWj_gE90EDxseeM", "name": "Замиокулькас Блэк Акебоно Пинк, срез листа", "category": "Растения", "price": 2500, "size": "Один зрелый лист", "light": "Рассеянный свет", "water": "По мере просыхания грунта", "pets": "нет", "about": "Химерный сорт, который меняет цвет: новая ветка раскрывается золотистой, проходит через розовый и бордовый и за 4–6 месяцев становится чёрной.", "variants": "", "avito": "https://www.avito.ru/barnaul/rasteniya/srez_lista_zamiokulkas_blek_akebono_pink_8322637235" },
+  { "id": "a8289870974", "avitoId": "8289870974", "photos": "https://b00.img.avito.st/image/1/1.JPBvGra4iBlZrQoUK1Yxsnu6ih_RuwoPWbaKG9-zgBPZ._VAEHvQOkWBU5ZXHzAHaW_JnW0wZ3h1u7qZhCjx0hYM?cqp=2.YN7dHnrK-mhyvtTBpyubvaFoUVdTM3W7BFy5YaeXzZ_Q2glMrBb_s4irqaJhHlfJPgeDGUqVXQ==", "name": "Замиокулькас Зензи Акебоно", "category": "Растения", "price": 3500, "size": "Срез на выбор", "light": "Рассеянный свет", "water": "По мере просыхания грунта", "pets": "нет", "about": "Компактный сорт, его ещё называют «золотой гном». Растение домашнее, обработано от вредителей. Могу укоренить срез для вас, напишите об этом в комментарии.", "variants": "Срез листа = 3500\nМакушка = 6500", "avito": "https://www.avito.ru/barnaul/rasteniya/zamiokulkas_zenzi_akebono_8289870974" },
+  { "id": "a8097952121", "avitoId": "8097952121", "photos": "https://c80.img.avito.st/image/1/1.aNREhLa4xD1yM0YwGPFxv30kxjv6JUYrcijGP_QtzDfy.MpOhQFuVuaJjSvsZ4ccDNoSaIVA1GDhlgyQI8SeLAaU", "name": "Замиокулькас Зензи Елоу Вар", "category": "Растения", "price": 7900, "size": "Срез, один из двух листьев на выбор", "light": "Рассеянный свет", "water": "По мере просыхания грунта", "pets": "нет", "about": "Вариегатный зензи с очень крупными листьями, от тайского садовода BigPol. Растение из личной коллекции.", "variants": "", "avito": "https://www.avito.ru/barnaul/rasteniya/zamiokulkas_zenzi_elou_var_8097952121" },
+  { "id": "a7906524248", "avitoId": "7906524248", "photos": "https://c90.img.avito.st/image/1/1._1ifh7a4U7GpMNG87YDUWacnUbchJtGnqStRsy8uW7sp.QlraknMiwvxZWpvfB89ptvtXpYYOmbDjc0g8FMxh1OI\nhttps://b00.img.avito.st/image/1/1.1XgbAra4eZEttfucPQWfe1eje5elo_uHLa57k6urcZut.rBuG0_9rxGcRfgD6c1w_Ts9-BQCFyfAfBaziALpCizY?cqp=2.YN7dHnrK-mhyvtTBpyubvaFoUVdTM3W7BFy5YaeXzZ_Q2glMrBb_s4irqaJhHlfJPgeDGUqVXQ==", "name": "Живой мох для растений", "category": "Мох", "price": 150, "size": "От 1 до 20 литров", "light": "", "water": "", "pets": "", "about": "Живой мох: для посадки, укоренения и декора горшков.", "variants": "1 л = 150\n10 л = 1400\n20 л = 2700", "avito": "https://www.avito.ru/barnaul/rasteniya/moh_7906524248" },
+  { "id": "a7778913460", "avitoId": "7778913460", "photos": "https://b20.img.avito.st/image/1/1.FziQh7a4u9GmMDncsvdjLagnudcuJjnHpiu50yAus9sm.CQWxzbOKvy0SLebVL1R7I_z0oTYv8iHSsHAiBTnt55s?cqp=2.YN7dHnrK-mhyvtTBpyubvaFoUVdTM3W7BFy5YaeXzZ_Q2glMrBb_s4irqaJhHlfJPgeDGUqVXQ==", "name": "Авторский грунт для растений", "category": "Грунт", "price": 250, "size": "От 1 до 20 литров", "light": "", "water": "", "pets": "", "about": "Рыхлый воздушный грунт из 10 компонентов, в том числе минералов. Хорошо пропускает воду и воздух, поэтому корням проще пережить лишний полив.", "variants": "1 л = 250\n5 л = 1100\n10 л = 1900\n15 л = 2700\n20 л = 3350", "avito": "https://www.avito.ru/barnaul/rasteniya/grunt_dlya_rasteniy_7778913460" }
+]
+  };
+})();
+</script><script>{
+const $ = s => document.querySelector(s), esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const S = window.SHOP, P = window.PLANTS;
+let key = "", items = [], cur = null;
+try { key = sessionStorage.getItem("key") || ""; } catch {}
+async function api(action, data = {}) {
+  if (!S.apiUrl) throw Error("Админка заработает после подключения Google Таблицы (см. инструкцию).");
+  let j; try { j = await (await fetch(S.apiUrl, { method: "POST", body: JSON.stringify({ action, key, ...data }) })).json(); } catch { throw Error("Нет связи с Google. Попробуйте ещё раз."); }
+  if (!j.ok) throw Error(j.error); return j;
+}
+const pic = p => p.photos[0] ? `<img src="${esc(p.photos[0])}" alt="" referrerpolicy="no-referrer">` : P.svg(P.guess(p.name), "forest");
+function draw() {
+  $("#login").hidden = true; $("#new").hidden = false;
+  $("#msg").textContent = items.length ? "" : "Каталог пуст. Нажмите «Добавить» или подключите Авито в таблице.";
+  $("#list").innerHTML = items.map((p, i) => `<div class="adm ${/^да$/i.test(p.show) ? "" : "off"}"><div class="pic">${pic(p)}</div><div><strong>${esc(p.name)}</strong><br>${esc(p.price || "без цены")}${p.price ? " ₽" : ""}${/^да$/i.test(p.show) ? "" : ", скрыто: " + esc(p.show)}${p.photos.length ? "" : ", нужно фото"}</div><div class="acts"><button class="btn" type="button" data-i="${i}">Изменить</button><button class="btn del" type="button" data-rm="${i}" aria-label="Удалить: ${esc(p.name)}">Удалить</button></div></div>`).join("");
+}
+async function load() { $("#err").textContent = ""; $("#msg").textContent = "Загружаю…"; try { items = (await api("adminList")).items; try { sessionStorage.setItem("key", key); } catch {} draw(); } catch (e) { $("#msg").textContent = ""; $("#err").textContent = e.message; } }
+const inp = (n, t, a = "") => `<label for="f_${n}">${t}<input id="f_${n}" name="${n}" value="${esc(cur[n])}" ${a}></label>`;
+const sel = (n, t, o) => `<label for="f_${n}">${t}<select id="f_${n}" name="${n}">${[...new Set(["", ...o, cur[n] || ""])].map(x => `<option ${x === (cur[n] || "") ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>`;
+function photos() { $("#ph").innerHTML = cur.photos.map((u, i) => `<div class="ph"><img src="${esc(u)}" alt="Фото ${i + 1}" referrerpolicy="no-referrer"><button class="x" type="button" data-del="${i}" aria-label="Убрать фото">×</button></div>`).join(""); }
+function open(p) {
+  cur = structuredClone(p || { id: "", show: "да", name: "", photos: [] });
+  $("#f").innerHTML = `<div class="drawer-head"><h2>${p ? "Изменить" : "Новое растение"}</h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
+  <div class="row" id="ph"></div><label for="file">Добавить фото<input id="file" type="file" accept="image/*" multiple></label>
+  ${inp("name", "Название", "required maxlength=120")}<div class="two">${inp("price", "Цена, ₽", 'type="number" min="0"')}${inp("stock", "Сколько в наличии (пусто: не ограничено)", 'type="number" min="0"')}${sel("category", "Категория", ["Растения", "Мох", "Грунт"])}${inp("size", "Размер", 'placeholder="Высота 40 см, горшок 14 см"')}${sel("light", "Свет", ["Солнце", "Рассеянный свет", "Полутень", "Любой свет"])}${inp("water", "Полив", 'placeholder="Раз в неделю"')}${sel("pets", "Безопасно для животных", ["да", "нет"])}${sel("show", "Показывать на сайте", ["да", "нет"])}</div>
+  <label for="f_variants">Варианты с ценой, каждый с новой строки (можно оставить пустым)<textarea id="f_variants" name="variants" maxlength="1000" placeholder="1 л = 250&#10;5 л = 1100">${esc(cur.variants)}</textarea></label>
+  <label for="f_about">Описание<textarea id="f_about" name="about" maxlength="3000">${esc(cur.about)}</textarea></label>${cur.avitoId ? "<p>Цена и наличие этого товара обновляются с Авито.</p>" : ""}
+  <p class="err" id="ferr" role="alert"></p><button class="btn big" id="save">Сохранить</button>`;
+  photos(); $("#edit").showModal();
+}
+async function shrink(file) {
+  const u = URL.createObjectURL(file), im = new Image(); im.src = u;
+  try { await im.decode(); } catch { throw Error("Этот формат фото не открывается. Нужен JPG или PNG."); }
+  const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+  return c.toDataURL("image/jpeg", .85).split(",")[1];
+}
+$("#login").onsubmit = e => { e.preventDefault(); key = $("#key").value.trim(); load(); };
+$("#new").onclick = () => open();
+// Удаление в два шага: сначала вопрос прямо в строке товара
+$("#list").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset, row = b.closest(".adm");
+  if (d.i) return open(items[d.i]);
+  if (d.no !== undefined) return draw();
+  if (d.rm) { draw(); const p = items[d.rm], a = $("#list").children[d.rm].querySelector(".acts");
+    a.className = "acts ask"; a.innerHTML = `<p role="alert">Удалить из каталога?${p.avitoId ? " Объявление на Авито останется." : ""}</p><button class="btn del" type="button" data-yes="${d.rm}">Да, удалить</button><button class="btn" type="button" data-no>Отмена</button>`; return a.querySelector("[data-no]").focus(); }
+  if (d.yes) { const p = items[d.yes]; row.querySelectorAll("button").forEach(x => { x.disabled = true; }); b.textContent = "Удаляю…"; $("#err").textContent = "";
+    try { items = (await api("adminDelete", { id: p.id, name: p.name })).items; draw(); $("#msg").textContent = `«${p.name}» удалено из каталога.`; } catch (x) { draw(); $("#err").textContent = x.message; } }
+};
+$("#f").onclick = e => { const d = e.target.closest("[data-del]"); if (d) { cur.photos.splice(d.dataset.del, 1); photos(); } if (e.target.closest("[data-close]")) $("#edit").close(); };
+$("#f").onchange = async e => {
+  if (e.target.id !== "file") return;
+  const file = e.target, target = cur; $("#save").disabled = true; $("#ferr").textContent = "";
+  try { for (const x of file.files) { $("#save").textContent = "Загружаю фото…"; target.photos.push((await api("adminPhoto", { data: await shrink(x) })).url); if (cur === target) photos(); } } catch (x) { $("#ferr").textContent = x.message; }
+  file.value = ""; $("#save").disabled = false; $("#save").textContent = "Сохранить";
+};
+$("#f").onsubmit = async e => {
+  e.preventDefault(); const v = Object.fromEntries(new FormData($("#f"))); $("#save").disabled = true; $("#save").textContent = "Сохраняю…";
+  try { items = (await api("adminSave", { item: { ...cur, ...v } })).items; $("#edit").close(); draw(); } catch (x) { $("#ferr").textContent = x.message; $("#save").disabled = false; $("#save").textContent = "Сохранить"; }
+};
+if (key) load(); else if (!S.apiUrl) $("#err").textContent = "Админка заработает после подключения Google Таблицы (см. инструкцию).";
+}
+</script></body></html>

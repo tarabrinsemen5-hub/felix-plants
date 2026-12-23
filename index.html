@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felix Plants: редкие замиокулькасы в Барнауле</title>
+<meta name="description" content="Редкие и коллекционные комнатные растения из Барнаула: замиокулькасы, срезы листьев, живой мох и авторский грунт. Отправка по России.">
+<meta name="theme-color" content="#f3f5ea">
+<link rel="icon" type="image/jpeg" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Caveat:wght@600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#catalog">К каталогу</a>
+<header class="top">
+  <a class="logo" href="#home"><img src="img/logo.jpg" width="60" height="60" alt=""><span data-shop="name">Felix Plants</span></a>
+  <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#about">О коллекции</a><a href="#order">Как заказать</a><a href="#services">Услуги</a><a href="#care">Уход</a><a href="#contact">Вопрос</a></nav>
+  <button class="btn cart-btn" id="cartOpen" type="button">Корзина <span id="cartCount">0</span></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1 data-shop="slogan">Продаю то, что люблю сам</h1>
+    <p>Редкие замиокулькасы и другие растения из домашней коллекции в Барнауле. Взрослые кусты и срезы листьев, из которых вырастет ваш собственный.</p>
+    <div class="row"><a class="btn big" href="#catalog">Выбрать растение</a><a class="link" href="#turn">Покрутить в 3D</a><a class="link" data-avito data-if="rating" href="#contact" target="_blank" rel="noopener"><span data-shop="rating"></span></a></div>
+  </div>
+  <img class="haze" src="img/haze.jpg" width="64" height="37" alt="">
+  <div class="shade" id="shade" aria-hidden="true"></div>
+  <div class="photo"><img data-breeze src="img/window.jpg" width="521" height="800" alt="Подоконник, заставленный сансевиериями, замиокулькасами и сциндапсусом"></div>
+</section>
+
+<section class="band turn" id="turn">
+  <div class="stage" id="stage"><img src="img/spin/raven/00.webp" width="1000" height="1120" alt="Чёрный замиокулькас Равен в терракотовом горшке"><span class="hint" aria-hidden="true">Потяните в сторону</span><div class="zoom"><button type="button" data-zoom="+" aria-label="Приблизить">+</button><button type="button" data-zoom="-" aria-label="Отдалить">−</button></div></div>
+  <div class="wrap">
+    <div class="turn-text">
+      <h2>Покрутите Чёрный Равен</h2>
+      <p>Молодые листья выходят зелёными и темнеют почти до чёрного. Потяните растение мышью или пальцем и рассмотрите его со всех сторон.</p>
+      <button class="btn big" type="button" data-find="равен">Растение в наличии</button>
+      <p class="note">Это 3D-модель сорта. Растение, которое продаётся, снято в карточке товара. Модель сделана по <a href="https://unsplash.com/photos/yXXx0JylAxs" target="_blank" rel="noopener">фото feey, Unsplash</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band catalog" id="catalog">
+  <div class="wrap">
+    <h2>Сейчас в продаже</h2>
+    <p class="demo" id="demoNote" hidden>Предпросмотр: товары и цены взяты с Авито 24 декабря 2026 года. Заявки пока не отправляются.</p>
+    <div class="tools">
+      <label class="search"><span class="vh">Поиск по названию</span><input id="q" type="search" placeholder="Найти растение"></label>
+      <label class="pick">Какой у вас свет
+        <select id="light"><option value="">Не важно</option><option value="солнце">Солнечное окно</option><option value="рассеян">Светло, без прямого солнца</option><option value="тень">Мало света</option></select></label>
+      <label class="pick">Сначала
+        <select id="sort"><option value="">Новые</option><option value="up">Дешевле</option><option value="down">Дороже</option></select></label>
+      <label class="check"><input id="pets" type="checkbox"> Безопасно для кошек и собак</label>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Категории"></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band story" id="about">
+  <div class="wrap story-in">
+    <div class="collage">
+      <div class="pic"><img src="img/cuttings.jpg" width="451" height="550" loading="lazy" alt="Молодые растения и черенки в стаканчиках с подписями"></div>
+      <div class="pic"><img src="img/fair.jpg" width="800" height="385" loading="lazy" alt="Стол с растениями на выставке"></div>
+    </div>
+    <div class="story-text">
+      <h2>Мой зелёный дом</h2>
+      <p>Растениями я занимаюсь всю жизнь, а последние пять с лишним лет ещё и профессионально. Собираю редкие и сортовые, сам составляю для них грунт.</p>
+      <p>В посылку уезжает растение, которое жило у меня: обработанное, привыкшее к обычной квартире и хорошо укутанное в дорогу.</p>
+      <p>Дома уже семь стеллажей, и место для восьмого я пока ищу. О жизни растений, удачах и неудачах рассказываю в Telegram, там же пишу, на какой выставке в Барнауле или Новосибирске меня найти.</p>
+      <a class="btn big" data-channel data-if="channel" href="#contact" target="_blank" rel="noopener">Читать канал в Telegram</a>
+      <blockquote><p>Доехало в целости до Томской обл, не замерз, упаковка отличная</p><footer>Из отзыва покупателя на Авито</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band steps" id="order">
+  <div class="wrap">
+    <h2>Как заказать</h2>
+    <ol>
+      <li><h3>Соберите корзину</h3><p>Добавьте растения и оставьте телефон. Оплаты на сайте нет.</p></li>
+      <li><h3>Я свяжусь с вами</h3><p>Подтвержу наличие, пришлю свежие фото именно вашего растения и отвечу на вопросы.</p></li>
+      <li><h3>Отправлю или отдам лично</h3><p><span data-if="delivery">Отправка: <span data-shop="delivery"></span>. </span><span data-if="address">Самовывоз: <span data-shop="city"></span>, <span data-shop="address"></span>.</span></p></li>
+    </ol>
+  </div>
+  <div class="photo"><img data-breeze src="img/lush.jpg" width="451" height="740" alt="Пышный куст с крупными пёстрыми листьями"></div>
+</section>
+
+<section class="band services" id="services">
+  <div class="wrap">
+    <h2>Помогу с вашими растениями</h2>
+    <ul>
+      <li><h3>Обработка растений</h3><p>Осмотрю и обработаю от вредителей.</p><strong>от 500 ₽</strong><button class="btn" type="button" data-ask="Здравствуйте! Нужна обработка растений.">Обсудить</button></li>
+      <li><h3>Проект озеленения</h3><p>Подберу растения под ваш свет, место и время на уход.</p><strong>от 1 500 ₽</strong><button class="btn" type="button" data-ask="Здравствуйте! Нужен проект озеленения.">Обсудить</button></li>
+      <li><h3>Помощь по часам</h3><p>Пересадка, уход, оформление растениями.</p><strong>1 500 ₽ в час</strong><button class="btn" type="button" data-ask="Здравствуйте! Нужна помощь с растениями.">Обсудить</button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band care" id="care">
+  <div class="wrap care-in">
+    <div class="care-pic"><img src="img/akebono.jpg" width="451" height="720" loading="lazy" alt="Замиокулькас с оранжевой молодой веткой и чёрными взрослыми листьями"></div>
+    <div>
+      <h2>Когда посылка приехала</h2>
+      <dl>
+        <div><dt>С мороза</dt><dd>Не открывайте коробку сразу. Пусть пару часов постоит в комнате, чтобы листья не получили перепад температуры.</dd></div>
+        <div><dt>Срез листа</dt><dd>Дайте срезу подсохнуть, затем посадите в рыхлый, чуть влажный грунт. Клубень растёт медленно, на это уходят месяцы, и это нормально.</dd></div>
+        <div><dt>Полив</dt><dd>Замиокулькас запасает воду в клубнях. Поливайте по мере просыхания грунта: перелив для него опаснее засухи.</dd></div>
+        <div><dt>Свет</dt><dd>Светлое место без жаркого полуденного солнца. В тени выживет, но почти не будет расти.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <img class="haze" src="img/haze.jpg" width="64" height="37" alt="">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Не знаете, что выбрать?</h2>
+      <p>Напишите, куда выходят окна, как часто вы бываете дома и есть ли животные. Подскажу, что у вас приживётся.</p>
+      <ul class="ways" id="ways"></ul>
+    </div>
+    <form id="askForm" class="form" novalidate></form>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><img src="img/logo.jpg" width="72" height="72" alt="Логотип Felix Plants"><strong data-shop="name">Felix Plants</strong><span><span data-shop="city"></span><span data-if="address">, <span data-shop="address"></span></span></span><a href="privacy.html" data-page="privacy">Обработка персональных данных</a></div></footer>
+
+<dialog id="card" class="modal" aria-label="Растение"></dialog>
+<dialog id="cart" class="drawer" aria-labelledby="cartTitle">
+  <div class="drawer-head"><h2 id="cartTitle">Корзина</h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
+  <div id="cartList"></div>
+  <form id="orderForm" class="form" novalidate></form>
+</dialog>
+
+<script src="js/config.js"></script><script src="js/plants.js"></script><script src="js/app.js"></script><script src="js/spin.js"></script>
+</body>
+</html>
