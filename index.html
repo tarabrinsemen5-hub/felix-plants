@@ -5,30 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Felix Plants: редкие замиокулькасы в Барнауле</title>
 <meta name="description" content="Редкие и коллекционные комнатные растения из Барнаула: замиокулькасы, срезы листьев, живой мох и авторский грунт. Отправка по России.">
-<meta name="theme-color" content="#f3f5ea">
+<meta name="theme-color" content="#010302">
 <link rel="icon" type="image/jpeg" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Caveat:wght@600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Caveat:wght@600&family=Golos+Text:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dark.css">
 </head>
 <body>
 <a class="skip" href="#catalog">К каталогу</a>
 <header class="top">
   <a class="logo" href="#home"><img src="img/logo.jpg" width="60" height="60" alt=""><span data-shop="name">Felix Plants</span></a>
-  <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#about">О коллекции</a><a href="#order">Как заказать</a><a href="#services">Услуги</a><a href="#care">Уход</a><a href="#contact">Вопрос</a></nav>
+  <nav id="nav" aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#about">О коллекции</a><a href="#order">Как заказать</a><a href="#services">Услуги</a><a href="#care">Уход</a><a href="#contact">Вопрос</a></nav>
   <button class="btn cart-btn" id="cartOpen" type="button">Корзина <span id="cartCount">0</span></button>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-controls="nav" aria-expanded="false"><i></i></button>
 </header>
 
 <main>
 <section class="hero" id="home">
   <div class="hero-text">
     <h1 data-shop="slogan">Продаю то, что люблю сам</h1>
-    <p>Редкие замиокулькасы и другие растения из домашней коллекции в Барнауле. Взрослые кусты и срезы листьев, из которых вырастет ваш собственный.</p>
-    <div class="row"><a class="btn big" href="#catalog">Выбрать растение</a><a class="link" href="#turn">Покрутить в 3D</a><a class="link" data-avito data-if="rating" href="#contact" target="_blank" rel="noopener"><span data-shop="rating"></span></a></div>
+    <p>Редкие замиокулькасы и другие растения из домашней коллекции в Барнауле.</p>
+    <div class="row"><a class="glass" href="#catalog">Выбрать растение</a></div>
   </div>
-  <img class="haze" src="img/haze.jpg" width="64" height="37" alt="">
-  <div class="shade" id="shade" aria-hidden="true"></div>
-  <div class="photo"><img data-breeze src="img/window.jpg" width="521" height="800" alt="Подоконник, заставленный сансевиериями, замиокулькасами и сциндапсусом"></div>
+  <div class="hero-foot"><a class="link" href="#turn">Покрутить в 3D</a><a class="link" data-avito data-if="rating" href="#contact" target="_blank" rel="noopener"><span data-shop="rating"></span></a></div>
+  <video id="moss" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4"></video>
 </section>
 
 <section class="band turn" id="turn">

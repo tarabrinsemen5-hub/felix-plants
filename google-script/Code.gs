@@ -141,7 +141,7 @@ function doGet(e) {
   if (q.action === 'catalog') return json(() => ({ items: publicItems(), shop: shop() }));
   if (q.action === "spin") return json(() => ({ frames: spinFrames() }));
   const file = { admin: 'Admin', privacy: 'Privacy' }[q.page] || 'Site';
-  const html = HtmlService.createHtmlOutputFromFile(file).getContent().split('__API_URL__').join(ScriptApp.getService().getUrl());
+  const html = (typeof PAGES === "undefined" ? HtmlService.createHtmlOutputFromFile(file).getContent() : PAGES[file]).split('__API_URL__').join(ScriptApp.getService().getUrl());
   return HtmlService.createHtmlOutput(html).setTitle(file === 'Admin' ? 'Каталог: управление' : 'Felix Plants: редкие замиокулькасы в Барнауле')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }

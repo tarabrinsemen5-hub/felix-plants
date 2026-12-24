@@ -193,8 +193,25 @@ async function send(e) {
 
 // ---------- Настройки магазина и запуск ----------
 function pages(r = document) { if (S.hosted) r.querySelectorAll("[data-page]").forEach(a => { a.href = S.apiUrl + "?page=" + a.dataset.page; a.target = "_blank"; }); }
+// Первый экран: слоган проявляется по буквам, мох прорастает, цветущий кадр держится и всё начинается заново
+function intro() {
+  const h = $(".hero h1"), v = $("#moss"), t = h.textContent; let n = 0;
+  h.setAttribute("aria-label", t);
+  h.innerHTML = t.split(" ").map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="c" style="--i:${n++}">${esc(c)}</span>`).join("")}</span>`).join(" ").replace(/(,<\/span><\/span>) /, "$1 <br>");
+  const bar = $(".top"), nav = $("#nav"), bt = $("#burger");
+  const menu = on => { nav.classList.toggle("open", on); bt.setAttribute("aria-expanded", on); };
+  bt.onclick = () => menu(!nav.classList.contains("open"));
+  document.addEventListener("click", e => { if (!e.target.closest("#burger")) menu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+  const edge = () => bar.classList.toggle("solid", scrollY > 40); addEventListener("scroll", edge, { passive: true }); edge();
+  if (calm) { v.onloadedmetadata = () => { v.currentTime = v.duration - .1; }; if (v.readyState) v.onloadedmetadata(); return; }
+  let seen = true;
+  const play = () => { if (seen) v.play().catch(() => {}); };
+  v.onended = () => setTimeout(() => { v.classList.add("out"); setTimeout(() => { v.currentTime = 0; v.classList.remove("out"); play(); }, 1300); }, 5000);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) v.pause(); else if (!v.ended) play(); }).observe(v);
+}
 function shop() {
-  $$("[data-shop]").forEach(e => { e.textContent = S[e.dataset.shop] || ""; });
+  $$("[data-shop]").forEach(e => { const v = S[e.dataset.shop] || ""; if (e.textContent !== v) e.textContent = v; });
   $$("[data-if]").forEach(e => { e.hidden = !S[e.dataset.if]; });
   $$("[data-channel]").forEach(e => { e.href = "https://t.me/" + encodeURIComponent(String(S.channel || "").replace(/^@|^https:\/\/t\.me\//, "")); });
   $$("[data-avito]").forEach(e => { e.href = web(S.avito) || "#contact"; });
@@ -228,7 +245,6 @@ $("#cartOpen").onclick = () => { if (!$("#orderForm [name=name]")) form($("#orde
 $("#q").oninput = $("#light").onchange = $("#sort").onchange = $("#pets").onchange = render;
 form($("#orderForm"), true); form($("#askForm"), false);
 $("#orderForm").onsubmit = $("#askForm").onsubmit = send;
-$("#shade").innerHTML = P.shade();
 $$("[data-breeze]").forEach(i => i.decode().then(() => breeze(i)).catch(() => {}));
-pages(); shop(); reveal(document); load();
+pages(); shop(); intro(); reveal(document); load();
 }
