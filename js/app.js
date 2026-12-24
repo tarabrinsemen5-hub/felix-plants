@@ -196,7 +196,7 @@ async function send(e) {
 
 // ---------- Настройки магазина и запуск ----------
 function pages(r = document) { if (S.hosted) r.querySelectorAll("[data-page]").forEach(a => { a.href = S.apiUrl + "?page=" + a.dataset.page; a.target = "_blank"; }); }
-// Первый экран: слоган проявляется по буквам, мох прорастает, цветущий кадр держится и всё начинается заново
+// Первый экран: мох прорастает, из него поднимаются растения, между ними летают мотыльки
 function intro() {
   const h = $(".hero h1"), v = $("#moss"), t = h.textContent; let n = 0;
   h.setAttribute("aria-label", t);
@@ -207,11 +207,26 @@ function intro() {
   document.addEventListener("click", e => { if (!e.target.closest("#burger")) menu(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
   const edge = () => bar.classList.toggle("solid", scrollY > 40); addEventListener("scroll", edge, { passive: true }); edge();
-  if (calm) { v.onloadedmetadata = () => { v.currentTime = v.duration - .1; }; if (v.readyState) v.onloadedmetadata(); return; }
-  let seen = true;
-  const play = () => { if (seen) v.play().catch(() => {}); };
-  v.onended = () => setTimeout(() => { v.classList.add("out"); setTimeout(() => { v.currentTime = 0; v.classList.remove("out"); play(); }, 1300); }, 5000);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) v.pause(); else if (!v.ended) play(); }).observe(v);
+  const STOP = 2.6, box = $(".jungle"), moths = $$(".moth"); // дальше в ролике появляются бабочки, поэтому мох замирает раньше
+  // Крылья и тело бражника: три копии снимка, у каждой видна своя часть
+  moths.forEach(m => { const i = m.firstElementChild; m.replaceChildren(...["l", "r", "b"].map(k => { const c = i.cloneNode(); c.className = k; return c; })); });
+  $("#home").classList.add("grow");
+  if (calm) { v.onloadedmetadata = () => { v.currentTime = STOP; }; if (v.readyState) v.onloadedmetadata(); return; }
+  let seen = false, start = 0, run = 0;
+  const hold = () => { if (v.currentTime >= STOP) v.pause(); else if (seen && !v.paused) requestAnimationFrame(hold); };
+  const play = () => { if (seen && v.currentTime < STOP) v.play().then(hold).catch(() => {}); };
+  // Бражник зависает, потом перелетает к следующему растению. Точки в долях экрана: для компьютера и для телефона
+  const wide = [[[.31, .64], [.62, .63], [.5, .75], [.36, .7]], [[.8, .32], [.77, .6], [.56, .68], [.72, .64]], [[.13, .3], [.2, .56], [.08, .5]], [[.9, .24], [.84, .44], [.95, .56]], [[.44, .72], [.56, .6], [.38, .82], [.66, .76]]],
+    slim = [[[.24, .72], [.62, .72], [.78, .76]], [[.8, .73], [.46, .76], [.2, .82]], [[.17, .71], [.32, .78], [.14, .74]], [[.86, .72], [.7, .8], [.9, .84]], [[.5, .72], [.38, .88], [.62, .9]]];
+  const fly = t => {
+    run = seen ? requestAnimationFrame(fly) : 0; start ||= t; const s = (t - start) / 1000, W = box.clientWidth, H = box.clientHeight;
+    moths.forEach((m, n) => {
+      const P = (W < 700 ? slim : wide)[n], T = 7.5 + n * .9, k = s / T + n * .5, i = Math.floor(k), f = Math.min(1, (k - i) * T / 2.4), e = f * f * (3 - 2 * f), a = P[i % P.length], b = P[(i + 1) % P.length], arc = Math.sin(Math.PI * e);
+      const x = (a[0] + (b[0] - a[0]) * e) * W + Math.sin(s * 1.7 + n) * 9 + Math.sin(s * 3.1) * 4, y = (a[1] + (b[1] - a[1]) * e) * H - arc * H * .025 + Math.sin(s * 2.3 + n * 2) * 8;
+      m.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${(b[0] - a[0]) * arc * 95 + Math.sin(s * 1.1 + n) * 7 + (n ? -14 : 12)}deg)`;
+    });
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; $("#home").classList.toggle("still", !seen); if (!seen) return v.pause(); play(); if (!run) run = requestAnimationFrame(fly); }).observe(v);
 }
 function shop() {
   $$("[data-shop]").forEach(e => { const v = S[e.dataset.shop] || ""; if (e.textContent !== v) e.textContent = v; });
@@ -219,6 +234,7 @@ function shop() {
   $$("[data-channel]").forEach(e => { e.href = "https://t.me/" + encodeURIComponent(String(S.channel || "").replace(/^@|^https:\/\/t\.me\//, "")); });
   $$("[data-avito]").forEach(e => { e.href = web(S.avito) || "#contact"; });
   const tg = String(S.telegram || "").replace(/^@|^https:\/\/t\.me\//, "");
+  $$("[data-tg]").forEach(e => { e.href = "https://t.me/" + encodeURIComponent(tg); });
   $("#ways").innerHTML = [S.phone && `<li><a href="tel:${esc(String(S.phone).replace(/[^\d+]/g, ""))}">${esc(String(S.phone).replace(/^(8|\+7)(\d{3})(\d{3})(\d\d)(\d\d)$/, "$1 $2 $3-$4-$5"))}</a></li>`, tg && `<li><a href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">Написать в Telegram</a></li>`, web(S.avito) && `<li><a href="${esc(S.avito)}" target="_blank" rel="noopener">Мой профиль на Авито</a></li>`].filter(Boolean).join("");
 }
 // Сначала растения, потом мох и грунт

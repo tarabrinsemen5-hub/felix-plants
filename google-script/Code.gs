@@ -142,7 +142,7 @@ function doGet(e) {
   if (q.action === "spin") return json(() => ({ frames: spinFrames() }));
   const file = { admin: 'Admin', privacy: 'Privacy' }[q.page] || 'Site';
   const html = (typeof PAGES === "undefined" ? HtmlService.createHtmlOutputFromFile(file).getContent() : PAGES[file]).split('__API_URL__').join(ScriptApp.getService().getUrl());
-  return HtmlService.createHtmlOutput(html).setTitle(file === 'Admin' ? 'Каталог: управление' : 'Felix Plants: редкие замиокулькасы в Барнауле')
+  return HtmlService.createHtmlOutput(html).setTitle(file === 'Admin' ? 'Каталог: управление' : 'Felix Plants: редкие тропические растения из Сибири')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 

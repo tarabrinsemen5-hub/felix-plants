@@ -149,3 +149,45 @@ blockquote{padding-top:22px;border-top:1px solid var(--line);font:400 24px/1.35 
 @media(max-width:860px){.stage{clip-path:inset(4px 6px)}}
 .item{border-radius:20px}.item .pic{border-radius:14px}.collage .pic,.window{border-radius:16px}
 @media(max-width:640px){.item{border-radius:18px}.item .pic{border-radius:12px}}
+
+/* ===== Первый экран: тропические растения поднимаются из мха, между ними летают бражники ===== */
+.world,.jungle{position:absolute;pointer-events:none}.jungle{inset:0;z-index:-1;overflow:hidden}
+/* Кадр ролика и всё, что в нём растёт, живут в одних координатах: растения стоят за настоящим мхом при любом размере экрана */
+.world{inset:7% 0 -7%;z-index:-2;container-type:size}
+.frame{position:absolute;left:50%;bottom:0;translate:-50%;width:max(100cqw,176.9cqh);aspect-ratio:1914/1082}
+.frame>*{position:absolute;max-width:none;height:auto;filter:brightness(1.35) saturate(1.2)}
+.frame video{inset:0;z-index:auto;width:100%;height:100%}
+.fg{left:0;bottom:0;width:100%;animation:fade .9s 1s both}
+.p,.di{opacity:0}
+.grow .p{animation:rise 2.8s var(--d,1.3s) both cubic-bezier(.2,.8,.2,1),sway var(--t,9s) calc(var(--d,1.3s) + 2.8s) ease-in-out infinite alternate}
+@keyframes rise{from{opacity:0;transform:scale(.3,.12)}25%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sway{from{opacity:1;transform:none}to{opacity:1;transform:rotate(.9deg) skewX(-.6deg)}}
+.m1{left:3.37%;top:26.59%;width:34.64%;transform-origin:50% 79%}
+.m2{--d:1.7s;--t:10s;left:-8.36%;top:49.55%;width:24.03%;transform-origin:50% 79%}
+.za{--d:1.5s;--t:11s;left:57.71%;top:41.38%;width:25.86%;transform-origin:50% 85%}
+.di{left:73.15%;top:23.1%;width:32.39%}.grow .di{animation:climb 4s 1.6s both ease-out}
+@keyframes climb{from{opacity:1;clip-path:circle(0 at 14% 92%)}to{opacity:1;clip-path:circle(150% at 14% 92%)}}
+.still *{animation-play-state:paused!important}
+.moth{position:absolute;left:0;top:0;width:clamp(64px,7vw,112px);perspective:500px;animation:fade 1.2s 2.8s both;filter:drop-shadow(0 10px 10px #0008)}
+.moth.big{width:clamp(80px,9vw,140px)}.moth img{display:block;width:100%;height:auto}.moth .l,.moth .r{position:absolute;inset:0;animation:flap .085s ease-in-out infinite alternate}
+.moth .l{clip-path:inset(0 54% 0 0);transform-origin:47% 50%}.moth .r{--w:-1;clip-path:inset(0 0 0 54%);transform-origin:53% 50%}.moth .b{position:relative;clip-path:inset(0 45%)}
+@keyframes flap{from{transform:rotateY(calc(var(--w,1)*-18deg))}to{transform:rotateY(calc(var(--w,1)*58deg))}}
+.hero-text .row{gap:12px}.tg,.tg:hover{gap:10px;padding-inline:22px;background:#0f1d10e6;color:var(--ink);box-shadow:inset 0 0 0 1px #b7c98399}
+@media(hover:hover) and (pointer:fine){.tg:hover{background:#1f361d}}
+@media(max-width:700px){
+.hero-text .row{display:grid;gap:10px;width:min(100%,340px)}.hero-text .row .glass{min-height:50px;padding-block:10px;font-size:17px}
+.world{inset:auto 0 -2%;height:56%}.frame{-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}}
+@media(prefers-reduced-motion:reduce){.p,.di{opacity:1}.moth{left:31%;top:62%}.moth:nth-child(2){left:77%;top:58%}.moth:nth-child(3){left:10%;top:48%}.moth:nth-child(4){left:85%;top:42%}.moth:nth-child(5){left:52%;top:70%}}
+
+/* 3D-растение: снимок как есть, без фильтров и подкраски */
+.stage,.stage.ready{inset:48px max(5vw,16px) 48px auto;width:min(44%,640px);background:#d9d7d6;filter:none;clip-path:none;-webkit-mask:none;mask:none;border-radius:16px;overflow:hidden}
+.stage img,.stage canvas{mix-blend-mode:normal}.hint,.zoom{bottom:20px}.hint{left:50%}
+@media(max-width:860px){.stage,.stage.ready{inset:auto;width:auto;margin:24px 0 0}.zoom{right:14px}.hint{left:14px;translate:none}}
+
+/* Фото не растягиваются */
+.collage .pic:nth-child(1),.collage .pic:nth-child(2){aspect-ratio:4/5}.collage img{width:100%;height:100%;object-fit:cover}
+.care-pic{margin:0;mix-blend-mode:normal}.care-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:600px;object-fit:cover;object-position:50% 58%;border-radius:16px;-webkit-mask:none;mask:none}
+@media(max-width:860px){.care-pic{margin:0}}
+.collage{gap:16px;align-items:start}.collage .pic:nth-child(1){grid-area:1/1/2/7}.collage .pic:nth-child(2){grid-area:1/7/2/13;margin-top:56px;outline:0}
+.foot .credits{display:block;margin-top:22px;font-size:14px;line-height:1.5;color:var(--soft)}.credits a,.foot .credits a{margin:0;font-size:inherit;color:inherit}
+.hero-text p{max-width:36em;text-wrap:balance}
