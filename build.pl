@@ -7,8 +7,8 @@ my %pages = ('index.html' => 'Site.html', 'admin.html' => 'Admin.html', 'privacy
 for my $page (sort keys %pages) {
   my $html = text($page);
   $html =~ s{<link rel="icon"[^>]*>}{};
-  $html =~ s{<link rel="stylesheet" href="(css/[^"]+)">}{'<style>' . text($1) . '</style>'}ge;
-  $html =~ s{<script src="(js/[^"]+)"></script>}{'<script>' . text($1) . '</script>'}ge;
+  $html =~ s{<link rel="stylesheet" href="(css/[^"?]+)[^"]*">}{'<style>' . text($1) . '</style>'}ge;
+  $html =~ s{<script src="(js/[^"?]+)[^"]*"></script>}{'<script>' . text($1) . '</script>'}ge;
   $html =~ s{src="(img/[^"]+\.(?:jpg|webp))"}{'src="' . image($1) . '"'}ge;
   $html =~ s{apiUrl: "[^"]*"}{apiUrl: "__API_URL__", hosted: true};
   open my $out, '>:utf8', "google-script/$pages{$page}" or die $!;
@@ -29,8 +29,8 @@ print $one text('google-script/Code.gs'), "\n// ===== Страницы сайт�
 for my $page (sort keys %pages) {
   my $html = text($page);
   $html =~ s{<link rel="icon"[^>]*>}{};
-  $html =~ s{<link rel="stylesheet" href="(css/[^"]+)">}{'<style>' . text($1) . '</style>'}ge;
-  $html =~ s{<script src="(js/[^"]+)"></script>}{'<script>' . text($1) . '</script>'}ge;
+  $html =~ s{<link rel="stylesheet" href="(css/[^"?]+)[^"]*">}{'<style>' . text($1) . '</style>'}ge;
+  $html =~ s{<script src="(js/[^"?]+)[^"]*"></script>}{'<script>' . text($1) . '</script>'}ge;
   $html =~ s{src="(img/[^"]+)"}{crossorigin="anonymous" src="$web$1"}g;
   $html =~ s{`img/spin/}{`${web}img/spin/}g;
   $html =~ s{if \(S\.hosted\) \{ const j}{if (false) \{ const j};
