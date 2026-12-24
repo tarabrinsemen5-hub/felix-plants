@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Обработка персональных данных: Felix Plants</title>
-<link rel="stylesheet" href="css/style.css?v=4"><link rel="stylesheet" href="css/dark.css?v=4"></head>
+<link rel="stylesheet" href="css/style.css?v=8"><link rel="stylesheet" href="css/dark.css?v=8"></head>
 <body><main class="page"><h1>Обработка персональных данных</h1>
 <p>Продавец (оператор данных): <strong id="owner">не указан</strong>. Связь: <strong id="mail">не указана</strong>.</p>
 <h2>Какие данные собираются</h2><p>Имя, телефон, удобный способ связи, состав заявки и комментарий, который вы пишете сами.</p>
@@ -8,7 +8,7 @@
 <h2>Где хранятся</h2><p>Заявка записывается в Google Таблицу продавца, а уведомление о ней приходит продавцу в Telegram и на почту. Серверы этих сервисов могут находиться за пределами России.</p>
 <h2>Как долго</h2><p>До выполнения заявки или до отзыва согласия, если закон не требует хранить данные дольше.</p>
 <h2>Ваши права</h2><p>Вы можете узнать, какие данные о вас хранятся, исправить их, отозвать согласие или попросить удалить данные. Для этого напишите по указанным выше контактам.</p>
-</main><script src="js/config.js?v=4"></script><script>
+</main><script src="js/config.js?v=8"></script><script>
 {const S=window.SHOP;const f=()=>{if(S.owner)owner.textContent=S.owner;if(S.email||S.phone)mail.textContent=S.email||S.phone};f();
 if(S.apiUrl)fetch(S.apiUrl+"?action=catalog").then(r=>r.json()).then(j=>{Object.assign(S,j.shop);f()}).catch(()=>{})}
 </script></body></html>
