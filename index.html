@@ -2,15 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Felix Plants: редкие замиокулькасы в Барнауле</title>
 <meta name="description" content="Редкие и коллекционные комнатные растения из Барнаула: замиокулькасы, срезы листьев, живой мох и авторский грунт. Отправка по России.">
 <meta name="theme-color" content="#010302">
 <link rel="icon" type="image/jpeg" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Caveat:wght@600&family=Golos+Text:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=3">
-<link rel="stylesheet" href="css/dark.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/dark.css?v=4">
 </head>
 <body>
 <a class="skip" href="#catalog">К каталогу</a>
@@ -32,21 +32,10 @@
   <video id="moss" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4"></video>
 </section>
 
-<section class="band turn" id="turn">
-  <div class="stage" id="stage"><img src="img/spin/raven/00.webp" width="1000" height="1120" alt="Чёрный замиокулькас Равен в терракотовом горшке"><span class="hint" aria-hidden="true">Потяните в сторону</span><div class="zoom"><button type="button" data-zoom="+" aria-label="Приблизить">+</button><button type="button" data-zoom="-" aria-label="Отдалить">−</button></div></div>
-  <div class="wrap">
-    <div class="turn-text">
-      <h2>Покрутите Чёрный Равен</h2>
-      <p>Молодые листья выходят зелёными и темнеют почти до чёрного. Потяните растение мышью или пальцем и рассмотрите его со всех сторон.</p>
-      <button class="btn big" type="button" data-find="равен">Растение в наличии</button>
-      <p class="note">Это 3D-модель сорта. Растение, которое продаётся, снято в карточке товара. Модель сделана по <a href="https://unsplash.com/photos/yXXx0JylAxs" target="_blank" rel="noopener">фото feey, Unsplash</a>.</p>
-    </div>
-  </div>
-</section>
-
 <section class="band catalog" id="catalog">
   <div class="wrap">
     <h2>Сейчас в продаже</h2>
+    <p class="lead">Добавьте понравившееся в корзину и оставьте телефон. Оплаты на сайте нет: сначала подтвержу наличие и пришлю свежие фото.</p>
     <p class="demo" id="demoNote" hidden>Предпросмотр: товары и цены взяты с Авито 24 декабря 2026 года. Заявки пока не отправляются.</p>
     <div class="tools">
       <label class="search"><span class="vh">Поиск по названию</span><input id="q" type="search" placeholder="Найти растение"></label>
@@ -59,6 +48,18 @@
     <div class="chips" id="cats" role="group" aria-label="Категории"></div>
     <p class="status" id="status" role="status"></p>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band turn" id="turn">
+  <div class="stage" id="stage"><img src="img/spin/raven/00.webp" width="1000" height="1120" alt="Чёрный замиокулькас Равен в терракотовом горшке"><span class="hint" aria-hidden="true">Потяните в сторону</span><div class="zoom"><button type="button" data-zoom="+" aria-label="Приблизить">+</button><button type="button" data-zoom="-" aria-label="Отдалить">−</button></div></div>
+  <div class="wrap">
+    <div class="turn-text">
+      <h2>Покрутите Чёрный Равен</h2>
+      <p>Молодые листья выходят зелёными и темнеют почти до чёрного. Потяните растение мышью или пальцем и рассмотрите его со всех сторон.</p>
+      <button class="btn big" type="button" data-find="равен">Растение в наличии</button>
+      <p class="note">Это 3D-модель сорта. Растение, которое продаётся, снято в карточке товара. Модель сделана по <a href="https://unsplash.com/photos/yXXx0JylAxs" target="_blank" rel="noopener">фото feey, Unsplash</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -124,6 +125,7 @@
       <h2>Не знаете, что выбрать?</h2>
       <p>Напишите, куда выходят окна, как часто вы бываете дома и есть ли животные. Подскажу, что у вас приживётся.</p>
       <ul class="ways" id="ways"></ul>
+      <img class="window" src="img/window.jpg" width="521" height="800" loading="lazy" alt="Домашняя коллекция растений у окна">
     </div>
     <form id="askForm" class="form" novalidate></form>
   </div>
@@ -139,6 +141,6 @@
   <form id="orderForm" class="form" novalidate></form>
 </dialog>
 
-<script src="js/config.js?v=3"></script><script src="js/plants.js?v=3"></script><script src="js/app.js?v=3"></script><script src="js/spin.js?v=3"></script>
+<script src="js/config.js?v=4"></script><script src="js/plants.js?v=4"></script><script src="js/app.js?v=4"></script><script src="js/spin.js?v=4"></script>
 </body>
 </html>

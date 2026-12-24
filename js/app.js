@@ -115,14 +115,14 @@ const reveal = r => r.querySelectorAll(".grow-in:not(.on),.draw:not(.on)").forEa
 function openCard(id, n = 0) {
   const p = items.find(x => x.id === id); if (!p) return;
   const facts = [["Размер", p.size], ["Свет", p.light], ["Полив", p.water], ["Животным", /^да/i.test(p.pets) ? "Безопасно" : /^нет/i.test(p.pets) ? "Ядовито при поедании, держите подальше" : p.pets]].filter(f => f[1]);
-  $("#card").innerHTML = `<div class="modal-in" data-id="${esc(p.id)}"><div class="pic" style="--c:${fields[items.indexOf(p) % 4]}">${pic(p, n)}</div><div class="info">
-    <header><h2>${esc(p.name)}</h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></header>
+  $("#card").innerHTML = `<button class="x" type="button" data-close aria-label="Закрыть">×</button><div class="modal-in" data-id="${esc(p.id)}"><div class="pic" style="--c:${fields[items.indexOf(p) % 4]}">${pic(p, n)}</div><div class="info">
+    <h2>${esc(p.name)}</h2>
     ${p.photos?.length > 1 ? `<div class="thumbs">${p.photos.map((u, i) => web(u) ? `<button type="button" data-photo="${i}" aria-label="Фото ${i + 1}"><img src="${esc(u)}" alt="" referrerpolicy="no-referrer"></button>` : "").join("")}</div>` : ""}
     ${p.about ? `<p>${esc(p.about)}</p>` : ""}
     <dl class="facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
     ${vars(p).length ? `<fieldset class="vars"><legend>Что положить в корзину</legend>${vars(p).map((v, i) => `<label><input type="radio" name="variant" value="${esc(v.label)}" ${i ? "" : "checked"}><span>${esc(v.label)}<b>${rub(v.price)}</b></span></label>`).join("")}</fieldset>` : ""}
-    <div class="row">${vars(p).length ? "" : `<span class="price">${rub(p.price)}</span>`}<button class="btn big" type="button" data-add ${max(p) < 1 ? "disabled" : ""}>${max(p) < 1 ? "Продано" : "В корзину"}</button></div>
-    ${web(p.avito) ? `<a class="link" href="${esc(p.avito)}" target="_blank" rel="noopener">Объявление на Авито</a>` : ""}</div></div>`;
+    ${web(p.avito) ? `<a class="link" href="${esc(p.avito)}" target="_blank" rel="noopener">Объявление на Авито</a>` : ""}
+    <div class="row buybar">${vars(p).length ? "" : `<span class="price">${rub(p.price)}</span>`}<button class="btn big" type="button" data-add ${max(p) < 1 ? "disabled" : ""}>${max(p) < 1 ? "Продано" : "В корзину"}</button></div></div></div>`;
   if (!$("#card").open) $("#card").showModal();
 }
 
@@ -134,17 +134,20 @@ function drawCart() {
   $("#cartCount").textContent = ls.reduce((s, l) => s + l.qty, 0);
   $("#cartList").innerHTML = ls.length ? ls.map(({ key, p, v, qty, price }) => `<div class="line" data-key="${esc(key)}"><div class="pic">${pic(p)}</div><div><strong>${esc(p.name)}</strong><br>${v ? esc(v) + ", " : ""}${rub(price)}</div>
     <div class="qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><span>${qty}</span><button type="button" data-q="1" aria-label="Больше" ${qty >= max(p) ? "disabled" : ""}>+</button></div></div>`).join("") + `<div class="total"><span>Итого</span><span>${rub(sum)}</span></div>`
-    : "<p>Здесь пока пусто. Добавьте растение из каталога.</p>";
+    : `<div class="empty"><p>Здесь пока пусто. Добавьте растение из каталога.</p><a class="btn big" href="#catalog" data-close>Выбрать растение</a></div>`;
   $("#orderForm").hidden = !ls.length;
 }
 function add(id, btn) {
   const p = items.find(x => x.id === id); if (!p) return;
   const v = vars(p).length ? $("#card input[name=variant]:checked")?.value : "", key = v ? id + "|" + v : id;
-  cart[key] = Math.min((cart[key] || 0) + 1, max(p), 99);
+  if (cart[key] >= max(p)) { $("#card").close(); return openCart(); } // всё, что есть в наличии, уже в корзине
+  cart[key] = Math.min((cart[key] || 0) + 1, 99);
   if (!$("#orderForm").querySelector("[name=name]")) form($("#orderForm"), true);
   drawCart();
   const c = $("#cartCount"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
   if ($("#card").open) { $("#card").close(); openCart(); return; }
+  btn.textContent = "Добавлено"; btn.classList.add("added"); clearTimeout(btn.t);
+  btn.t = setTimeout(() => { btn.textContent = "В корзину"; btn.classList.remove("added"); }, 1600);
   if (calm || !btn.animate) return;
   const a = btn.getBoundingClientRect(), b = c.getBoundingClientRect(), f = document.createElement("div");
   f.className = "fly"; f.innerHTML = '<svg viewBox="0 0 26 40"><path d="M13 40C-5 26 0 8 13 0c13 8 18 26 0 40z" fill="#4f9a3c"/></svg>';
@@ -216,22 +219,24 @@ function shop() {
   $$("[data-channel]").forEach(e => { e.href = "https://t.me/" + encodeURIComponent(String(S.channel || "").replace(/^@|^https:\/\/t\.me\//, "")); });
   $$("[data-avito]").forEach(e => { e.href = web(S.avito) || "#contact"; });
   const tg = String(S.telegram || "").replace(/^@|^https:\/\/t\.me\//, "");
-  $("#ways").innerHTML = [S.phone && `<li><a href="tel:${esc(String(S.phone).replace(/[^\d+]/g, ""))}">${esc(S.phone)}</a></li>`, tg && `<li><a href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">Написать в Telegram</a></li>`, web(S.avito) && `<li><a href="${esc(S.avito)}" target="_blank" rel="noopener">Мой профиль на Авито</a></li>`].filter(Boolean).join("");
+  $("#ways").innerHTML = [S.phone && `<li><a href="tel:${esc(String(S.phone).replace(/[^\d+]/g, ""))}">${esc(String(S.phone).replace(/^(8|\+7)(\d{3})(\d{3})(\d\d)(\d\d)$/, "$1 $2 $3-$4-$5"))}</a></li>`, tg && `<li><a href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">Написать в Telegram</a></li>`, web(S.avito) && `<li><a href="${esc(S.avito)}" target="_blank" rel="noopener">Мой профиль на Авито</a></li>`].filter(Boolean).join("");
 }
-function show(d) { items = (d.items || []).map(p => ({ ...p, photos: Array.isArray(p.photos) ? p.photos : String(p.photos || "").split("\n") })); Object.assign(S, d.shop || {}); shop(); cats(); render(); drawCart(); }
+// Сначала растения, потом мох и грунт
+const rank = p => /мох/i.test(p.category) ? 1 : /грунт/i.test(p.category) ? 2 : 0;
+function show(d) { items = (d.items || []).map(p => ({ ...p, photos: Array.isArray(p.photos) ? p.photos : String(p.photos || "").split("\n") })).sort((a, b) => rank(a) - rank(b)); Object.assign(S, d.shop || {}); shop(); cats(); render(); drawCart(); }
 async function load() {
   if (!live) { $("#demoNote").hidden = false; return show({ items: P.demo }); }
-  const old = mem.get("catalog"); if (old) show(old); else $("#status").textContent = "Загружаю каталог…";
+  const old = mem.get("catalog"); if (old) show(old); else { $("#status").textContent = "Загружаю каталог…"; $("#grid").innerHTML = `<div class="item skel" aria-hidden="true"><div class="pic"></div><i></i><i></i></div>`.repeat(4); }
   try {
     const j = await (await fetch(S.apiUrl + "?action=catalog")).json(); if (!j.ok) throw 0;
     const d = { items: j.items, shop: j.shop };
     if (JSON.stringify(d) !== JSON.stringify(old)) { mem.set("catalog", d); show(d); }
-  } catch { if (!old) $("#status").textContent = "Каталог не загрузился. Обновите страницу или напишите мне."; }
+  } catch { if (!old) $("#grid").innerHTML = "", $("#status").textContent = "Каталог не загрузился. Обновите страницу или напишите мне."; }
 }
 
 document.addEventListener("click", e => {
   const t = e.target, id = t.closest("[data-id]")?.dataset.id, b = s => t.closest(s);
-  if (t === $("#cart") || t === $("#card") || b("[data-close]")) return b("dialog").close();
+  if (t === $("#cart") || t === $("#card") || b("[data-close]")) { b("dialog").close(); if (!b("[data-close][href]")) return; }
   if (b("[data-add]")) return add(id, b("[data-add]"));
   if (b("[data-find]")) { const w = b("[data-find]").dataset.find, p = items.find(x => x.name.toLowerCase().includes(w)); return p ? openCard(p.id) : $("#catalog").scrollIntoView(); }
   if (b("[data-open]")) return openCard(id);
